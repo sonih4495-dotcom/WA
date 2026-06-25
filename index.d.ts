@@ -212,10 +212,7 @@ declare namespace WAWebJS {
         ): Promise<Message>;
 
         /** Send a reaction to a specific messageId */
-        sendReaction(
-            messageId: string,
-            reaction: string,
-        ): Promise<void>;
+        sendReaction(messageId: string, reaction: string): Promise<void>;
 
         /** Sends a channel admin invitation to a user, allowing them to become an admin of the channel */
         sendChannelAdminInvite(
@@ -321,7 +318,7 @@ declare namespace WAWebJS {
         }>;
 
         /** Deletes the contact from user's addressbook */
-        deleteAddressbookContact(honeNumber: string): Promise<void>;
+        deleteAddressbookContact(phoneNumber: string): Promise<void>;
 
         /** Get Contact lid and phone */
         getContactLidAndPhone(
@@ -1033,7 +1030,6 @@ declare namespace WAWebJS {
         QR_RECEIVED = 'qr',
         CODE_RECEIVED = 'code',
         LOADING_SCREEN = 'loading_screen',
-        CALL = 'call',
         DISCONNECTED = 'disconnected',
         STATE_CHANGED = 'change_state',
         BATTERY_CHANGED = 'change_battery',
@@ -1296,7 +1292,7 @@ declare namespace WAWebJS {
         /** WhatsApp call link (video call or voice call) */
         eventJoinLink?: string;
         /** Indicates if an event should be sent as an already canceled */
-        isEventCaneled: boolean;
+        isEventCanceled: boolean;
         /** The custom message secret, can be used as an event ID */
         messageSecret?: Array<number>;
         /*
